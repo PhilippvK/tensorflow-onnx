@@ -101,6 +101,8 @@ def get_args():
         sys.exit(1)
     if args.inputs:
         args.inputs, args.shape_override = utils.split_nodename_and_shape(args.inputs)
+        print("args.inputs", args.inputs)
+        print("args.shape_override", args.shape_override)
     if args.outputs:
         args.outputs = args.outputs.split(",")
     if args.ignore_default:

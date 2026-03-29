@@ -450,6 +450,7 @@ def process_tf_graph(tf_graph, continue_on_error=False, verbose=False, target=No
 
     is_tflite = False
     if tflite_path is not None:
+        assert shape_override is None
         main_g, subgraphs = graphs_from_tflite(tflite_path, input_names, output_names)
         is_tflite = True
     elif tfjs_path is not None:

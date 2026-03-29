@@ -149,9 +149,13 @@ def graphs_from_tflite(tflite_path, input_names=None, output_names=None):
         tensor_shapes_from_interpreter = None
         if is_main_g:
             tensor_shapes_from_interpreter = tensor_shapes
+        print("tensor_shapes_from_interpreter", tensor_shapes_from_interpreter)
+        tensor_shapes_from_interpreter['serving_default_input:0'] = [1, 1960]
+        tensor_shapes_from_interpreter['StatefulPartitionedCall:0'] = [1, 10]
         onnx_nodes, _, _, output_shapes, dtypes, f_inputs, f_outputs, graph_name = \
             parse_tflite_graph(tfl_graph, opcodes, model, prefix, tensor_shapes_from_interpreter)
         g_inputs = f_inputs
+        print("g_inputs", g_inputs)
         g_outputs = f_outputs
         if is_main_g:
             # Override IO in main graph
